@@ -36,6 +36,7 @@ INSTALLED_APPS = [
 
     #Thirdparty apps
     'storages',
+    'ckeditor'
 
 
 ]
@@ -126,13 +127,18 @@ STATICFILES_DIRS = [
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# ARVAN CLOUD OBJECT STORAGES
 
+
+
+
+# ARVAN CLOUD OBJECT STORAGES
 
 AWS_SERVICE_NAME = 's3'
 AWS_ACCESS_KEY_ID = '6235f5dd-9d36-47d1-bf3e-5a45a1b0db74'
@@ -163,9 +169,19 @@ STORAGES = {
     }
 }
 
+
+#ZARRINPALL
 ZP_API_REQUEST = 'https://payment.zarinpal.com/pg/v4/payment/request.json'
 ZP_API_VERIFY = 'https://payment.zarinpal.com/pg/v4/payment/verify.json'
 ZP_MERCHANT_ID = ''
 
 
+
+
+#CKEDITOR
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full',
+    }
+}
 

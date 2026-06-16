@@ -9,7 +9,7 @@
     <small>{{ product.created }}</small>
     <p>{{ product.price }} هزار تومان</p>
     <img src="{{ product.image.url }}" style="width:300px;">
-    <p>{{ product.description }}</p>
+    <p>{{ product.description | safe }}</p>
 
     <br/>
     <br/>
