@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load extra_tags %}
 
 
 
@@ -6,8 +7,8 @@
 {% block content %}
 
     <h2>{{ product.name }}</h2>
-    <small>{{ product.created }}</small>
-    <p>{{ product.price }} هزار تومان</p>
+    <small>{{ product.created|timesince_fa }}</small>
+    <p>{{ product.price|divide_thousand }} هزار تومان</p>
     <img src="{{ product.image.url }}" style="width:300px;">
     <p>{{ product.description | safe }}</p>
 
