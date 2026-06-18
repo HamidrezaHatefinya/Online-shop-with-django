@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load extra_tags %}
 
 
 
@@ -9,6 +10,7 @@
                 <th>#</th>
                 <th>Name</th>
                 <th>Size</th>
+                <th>Last modified</th>
                 <th>Download</th>
                 <th>Delete</th>
             </tr>
@@ -19,6 +21,7 @@
               <th>{{ forloop.counter }}</th>
               <th>{{ obj.Key}}</th>
               <th>{{ obj.Size|filesizeformat }}</th>
+                <th>{% convert_to_shamsi obj.LastModified %}</th>
               <th><a href="{% url 'home:download_obj_bucket' obj.Key %}">download</a></th>
               <th><a href="{% url 'home:delete_obj_bucket' obj.Key %}">delete</a></th>
             </tr>

@@ -1,5 +1,6 @@
 from django import template
 from datetime import datetime, timezone
+import jdatetime
 
 
 
@@ -28,3 +29,15 @@ def timesince_fa(dt, default="همین الآن"):
         if period >= 1:
             return f"{period:.0f} {unit} قبل "
     return default
+
+
+@register.simple_tag
+def convert_to_shamsi(date):
+    shamsi = jdatetime.datetime.fromgregorian(date=date)
+    return shamsi.strftime("%d %B %Y, %H:%M:%S")
+
+
+@register.inclusion_tag("home/categories_inclusion.html", takes_context=True)
+def load_categories(context, categories):
+    request = context['request']
+    return {'categories':categories}
