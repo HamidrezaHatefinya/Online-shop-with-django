@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from django.conf.global_settings import STATICFILES_FINDERS, AUTH_USER_MODEL
+
+SITE_ID = 1
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,6 +29,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
+    'django.contrib.sites',
 
     #Local apps
     'home.apps.HomeConfig',
