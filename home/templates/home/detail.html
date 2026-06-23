@@ -1,24 +1,62 @@
 {% extends 'base.html' %}
 {% load extra_tags %}
 
-
-
-
 {% block content %}
 
-    <h2>{{ product.name }}</h2>
-    <small>{{ product.created|timesince_fa }}</small>
-    <p>{{ product.price|divide_thousand }} هزار تومان</p>
-    <img src="{{ product.image.url }}" style="width:300px;">
-    <p>{{ product.description | safe }}</p>
+<div class="container py-5">
 
-    <br/>
-    <br/>
+    <div class="row align-items-center g-5">
 
-    <form action="{% url 'orders:cart_add' product.id %}" method="post">
-        {% csrf_token %}
-        {{ form }}
-        <input type="submit" value="add to cart">
-    </form>
+        <!-- تصویر محصول -->
+        <div class="col-lg-5 text-center">
+
+            <div class="product-image shadow">
+
+                <img src="{{ product.image.url }}"
+                     class="img-fluid"
+                     alt="{{ product.name }}">
+
+            </div>
+
+        </div>
+
+        <!-- اطلاعات محصول -->
+        <div class="col-lg-7">
+
+            <h1 class="fw-bold mb-3">
+                {{ product.name }}
+            </h1>
+
+            <p class="text-muted">
+                🕒 {{ product.created|timesince_fa }}
+            </p>
+
+            <h3 class="text-success fw-bold my-4">
+                {{ product.price|divide_thousand }} هزار تومان
+            </h3>
+
+            <div class="product-description mb-4">
+                {{ product.description|safe }}
+            </div>
+
+            <form action="{% url 'orders:cart_add' product.id %}" method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form }}
+                </div>
+
+                <button class="btn btn-lg btn-primary px-5">
+                    🛒 افزودن به سبد خرید
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

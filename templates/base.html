@@ -10,8 +10,465 @@
             margin-bottom: 20px;
             background-color: #e9ecef;
         }
+
+
+
+
+
+        body{
+            background:#f4f7fb;
+        }
+
+        .product-card{
+            background:#fff;
+            border-radius:22px;
+            overflow:hidden;
+            transition:.35s;
+            box-shadow:0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .product-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 20px 45px rgba(0,0,0,.15);
+        }
+
+        .image-box{
+            overflow:hidden;
+        }
+
+        .image-box img{
+            width:100%;
+            height:280px;
+            object-fit:cover;
+            transition:.5s;
+        }
+
+        .product-card:hover img{
+            transform:scale(1.08);
+        }
+
+        .product-card h5{
+            font-size:20px;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .btn-shop{
+            width:100%;
+            border-radius:50px;
+            padding:12px;
+            background:linear-gradient(135deg,#0d6efd,#3d8bfd);
+            color:white;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-shop:hover{
+            background:linear-gradient(135deg,#0b5ed7,#0a58ca);
+            color:white;
+            transform:scale(1.03);
+        }
+
+
+
+
+
+
+
+
+
+        .product-image{
+            background:#fff;
+            border-radius:20px;
+            padding:25px;
+            overflow:hidden;
+        }
+
+        .product-image img{
+            width:100%;
+            max-height:450px;
+            object-fit:contain;
+            transition:.4s;
+        }
+
+        .product-image:hover img{
+            transform:scale(1.05);
+        }
+
+        .product-description{
+            background:#fff;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+            line-height:2;
+        }
+
+        .btn-primary{
+            border-radius:50px;
+            padding:12px 40px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 25px rgba(13,110,253,.35);
+        }
+
+
+
+
+
+
+
+
+
+        .btn-category{
+
+            background:linear-gradient(135deg,#0d6efd,#4f8dfd);
+            color:white;
+            border:none;
+            border-radius:30px;
+            padding:10px 22px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .btn-category:hover{
+
+            transform:translateY(-3px);
+            box-shadow:0 10px 25px rgba(13,110,253,.35);
+            color:white;
+
+        }
+
+        .dropdown-menu{
+
+            min-width:220px;
+            animation:fadeDown .25s ease;
+
+        }
+
+        .dropdown-item{
+
+            padding:10px 18px;
+            transition:.2s;
+
+        }
+
+        .dropdown-item:hover{
+
+            background:#f1f5ff;
+            color:#0d6efd;
+            padding-left:24px;
+
+        }
+
+        @keyframes fadeDown{
+
+            from{
+                opacity:0;
+                transform:translateY(-10px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+
+
+
+
+
+
+        .custom-navbar{
+
+            background:linear-gradient(135deg,#111827,#1f2937);
+            padding:14px 0;
+
+        }
+
+        .navbar-brand{
+
+            font-size:28px;
+            letter-spacing:1px;
+
+        }
+
+        .nav-link{
+
+            color:white !important;
+            margin:0 8px;
+            border-radius:10px;
+            padding:8px 16px !important;
+            transition:.3s;
+
+        }
+
+        .nav-link:hover{
+
+            background:#2563eb;
+            color:white !important;
+            transform:translateY(-2px);
+
+        }
+
+        .cart-btn{
+
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:10px 18px;
+            border-radius:50px;
+            font-weight:600;
+            transition:.3s;
+
+        }
+
+        .cart-btn:hover{
+
+            background:#1d4ed8;
+            color:white;
+
+        }
+
+        .cart-count{
+
+            background:white;
+            color:#2563eb;
+            border-radius:50%;
+            padding:3px 9px;
+            margin-right:8px;
+            font-size:14px;
+            font-weight:bold;
+
+        }
+
+
+
+
+
+
+
+
+        body{
+            background:#f4f7fb;
+        }
+
+        .register-card{
+
+            border-radius:20px;
+
+        }
+
+        .register-card h2{
+
+            color:#1f2937;
+
+        }
+
+        .register-card input{
+
+            border-radius:12px;
+            padding:12px;
+            border:1px solid #d1d5db;
+            width:100%;
+
+        }
+
+        .register-card input:focus{
+
+            border-color:#2563eb;
+            box-shadow:0 0 0 .2rem rgba(37,99,235,.2);
+
+        }
+
+        .btn-primary{
+
+            border-radius:12px;
+            font-weight:600;
+            transition:.3s;
+
+        }
+
+        .btn-primary:hover{
+
+            transform:translateY(-2px);
+
+        }
+
+
+
+
+
+
+
+        .login-card{
+            border-radius:20px;
+        }
+
+        .login-card input{
+            width:100%;
+            padding:12px;
+            border:1px solid #d1d5db;
+            border-radius:12px;
+            transition:.3s;
+        }
+
+        .login-card input:focus{
+            border-color:#2563eb;
+            box-shadow:0 0 0 .2rem rgba(37,99,235,.2);
+        }
+
+        .btn-primary{
+            border-radius:12px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-2px);
+        }
+
+
+
+
+
+
+
+        .card input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ced4da;
+            border-radius:12px;
+            font-size:18px;
+            text-align:center;
+            letter-spacing:4px;
+            transition:.3s;
+        }
+
+        .card input:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 0 .2rem rgba(13,110,253,.2);
+        }
+
+        .btn-primary{
+            border-radius:12px;
+            font-weight:600;
+        }
+
+
+
+
+
+
+        .card{
+            border-radius:20px;
+        }
+
+        .table tbody tr{
+            transition:.3s;
+        }
+
+        .table tbody tr:hover{
+            background:#f8f9fa;
+        }
+
+        .btn{
+            border-radius:12px;
+        }
+
+        .badge{
+            padding:8px 12px;
+        }
+
+        .btn-success{
+            padding:12px 35px;
+        }
+
+
+
+
+
+
+        .card{
+            border-radius:20px;
+        }
+
+        .btn{
+            border-radius:12px;
+            font-weight:600;
+        }
+
+        .alert{
+            border-radius:15px;
+        }
+
+        input{
+            border-radius:12px !important;
+        }
+
+        .input-group .btn{
+            border-radius:0 12px 12px 0;
+        }
+
+
+
+
+
+
+
+        .footer{
+
+            background:#111827;
+            color:#fff;
+
+        }
+
+        .footer h4,
+        .footer h5{
+
+            color:#fff;
+
+        }
+
+        .footer p{
+
+            color:#d1d5db;
+            line-height:2;
+
+        }
+
+        .footer a{
+
+            color:#d1d5db;
+            text-decoration:none;
+            transition:.3s;
+
+        }
+
+        .footer a:hover{
+
+            color:#60a5fa;
+            padding-right:6px;
+
+        }
+
+        .footer hr{
+
+            opacity:.2;
+
+        }
     </style>
+
+
+
+
     <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+
 </head>
 <body>
 
@@ -20,6 +477,89 @@
         {% include 'inc/messages.html' %}
         {% block content %} {% endblock %}
     </div>
+
+    <footer class="footer mt-5">
+        <div class="container py-5">
+
+            <div class="row">
+
+                <div class="col-lg-4 mb-4">
+
+                    <h4 class="fw-bold mb-3">🛍️ فروشگاه MyShop</h4>
+
+                    <p class="text-light">
+                        فروشگاه اینترنتی MyShop با هدف ارائه محصولات باکیفیت،
+                        ارسال سریع و پشتیبانی ۲۴ ساعته آماده خدمت‌رسانی به شماست.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 mb-4">
+
+                    <h5 class="fw-bold mb-3">📍 اطلاعات تماس</h5>
+
+                    <p>آدرس: تهران، خیابان آزادی، پلاک ۱۲۳</p>
+
+                    <p>☎️ تلفن: 021-12345678</p>
+
+                    <p>📱 موبایل: 0912-123-4567</p>
+
+                    <p>✉️ ایمیل: info@myshop.com</p>
+
+                </div>
+
+                <div class="col-lg-4 mb-4">
+
+                    <h5 class="fw-bold mb-3">⚡ دسترسی سریع</h5>
+
+                    <ul class="list-unstyled">
+
+                        <li>
+                            <a href="{% url 'home:home' %}">🏠 صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'orders:cart' %}">🛒 سبد خرید</a>
+                        </li>
+
+                        {% if request.user.is_authenticated %}
+
+                        <li>
+                            <a href="{% url 'accounts:user_logout' %}">🚪 خروج</a>
+                        </li>
+
+                        {% else %}
+
+                        <li>
+                            <a href="{% url 'accounts:user_login' %}">🔐 ورود</a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'accounts:user_register' %}">📝 ثبت نام</a>
+                        </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="text-center">
+
+                <small>
+                    © 2026 تمامی حقوق این وب‌سایت محفوظ است.
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
 
 
     <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
