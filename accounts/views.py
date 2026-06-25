@@ -99,7 +99,7 @@ class UserLoginView(View):
             user = authenticate(request,phone=cd['phone'],password=cd['password'])
             if user is not None:
                 login(request,user)
-                messages.success(request,f"welcome back {user} !!!","success")
+                messages.success(request,f"welcome back {user}","success")
                 return redirect("home:home")
             else:
                 messages.error(request,"invalid credentials","warning")

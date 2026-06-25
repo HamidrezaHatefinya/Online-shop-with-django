@@ -3,13 +3,31 @@
 
 {% block content %}
 
-{% load_categories categories %}
+
+<div class="hero-section text-center py-5 mb-5">
+
+    <h1 class="fw-bold display-4">
+        فروشگاه اینترنتی SalivanShop
+    </h1>
+
+    <p class="text-muted">
+        بهترین محصولات با بهترین قیمت
+    </p>
+
+</div>
+
+
+
 
 <div class="container py-5">
 
     <h2 class="text-center fw-bold mb-5">
         محصولات ما
     </h2>
+
+    <div>
+        {% load_categories categories %}
+    </div>
 
     <div class="row g-4">
 
