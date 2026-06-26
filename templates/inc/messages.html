@@ -1,5 +1,23 @@
 {% if messages %}
+  <div class="msg-wrapper">
     {% for msg in messages %}
-        <p class="alert alert-{{ msg.tags }}">{{ msg }}</p>
+      <div class="msg {{ msg.tags }}">
+        {% if msg.tags == 'success' %}
+          <i class="ti ti-circle-check msg-icon"></i>
+        {% elif msg.tags == 'error' or msg.tags == 'danger' %}
+          <i class="ti ti-circle-x msg-icon"></i>
+        {% elif msg.tags == 'warning' %}
+          <i class="ti ti-alert-triangle msg-icon"></i>
+        {% elif msg.tags == 'info' %}
+          <i class="ti ti-info-circle msg-icon"></i>
+        {% else %}
+          <i class="ti ti-bell msg-icon"></i>
+        {% endif %}
+        <span class="msg-text">{{ msg }}</span>
+        <button class="msg-close" onclick="this.closest('.msg').remove()" aria-label="بستن">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
     {% endfor %}
+  </div>
 {% endif %}
