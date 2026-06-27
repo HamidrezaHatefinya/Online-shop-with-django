@@ -3,28 +3,16 @@
 
 {% block content %}
 
-<div class="container py-5">
+<div class="container py-3">
 
+    <div >
 
+        {% load_categories categories %}
+
+    </div>
     <div class="products-wrap">
 
-      <div class="section-head">
 
-          <div>
-            {% load_categories categories %}
-          </div>
-
-          <h2><i class="ti ti-trending-up"></i>محصولات</h2>
-
-          <div>
-
-              <a href=" {% url 'home:all_products' %}" class="section-viewall">
-                مشاهده همه <i class="ti ti-arrow-left"></i>
-              </a>
-
-          </div>
-
-      </div>
 
       <div class="products-grid">
         {% for product in products %}
@@ -45,5 +33,21 @@
     </div>
 
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 {% endblock %}

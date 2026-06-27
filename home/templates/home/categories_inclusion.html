@@ -1,43 +1,50 @@
-<div class="cat-bar">
-  {% for category in categories %}
-  <div class="dropdown">
+<div class="cats-wrap">
+  <div class="section-head">
+    <h2><i class="ti ti-layout-grid"></i> دسته‌بندی‌ها</h2>
+    <a href=" {% url 'home:all_products' %}" class="section-viewall">
+      همه دسته‌ها <i class="ti ti-arrow-left"></i>
+    </a>
+  </div>
 
-    <button class="btn-cat dropdown-toggle"
-            type="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false">
-      <i class="ti ti-tag"></i>
-      {{ category.name }}
-    </button>
+  <div class="cats-grid">
+    {% for category in categories %}
+    <div class="cat-dd dropdown">
 
-    <ul class="dd-menu dropdown-menu">
+      <div class="cat-card cat-card-{{ forloop.counter }}"
+           data-bs-toggle="dropdown"
+           aria-expanded="false">
+        <div class="cat-icon icon-{{ forloop.counter }}">
+          <i class="ti ti-{{ category.icon|default:'tag' }}"></i>
+        </div>
+        <div class="cat-name">{{ category.name }}</div>
+        <div class="cat-count">{{ category.products.count }} محصول</div>
+        <i class="ti ti-chevron-down cat-arrow"></i>
+      </div>
 
-      <li>
-        <a class="dd-all" href="{{ category.get_absolute_url }}">
-          <i class="ti ti-layout-grid"></i>
-          همه {{ category.name }}
-        </a>
-      </li>
-
-      <li><div class="dd-divider"></div></li>
-
-      {% for sub in category.scategory.all %}
+      <ul class="dd-menu dropdown-menu">
         <li>
-          <a class="dd-item" href="{{ sub.get_absolute_url }}">
-            <i class="ti ti-chevron-left"></i>
-            {{ sub.name }}
+          <a class="dd-all" href="{{ category.get_absolute_url }}">
+            <i class="ti ti-layout-grid"></i> همه {{ category.name }}
           </a>
         </li>
-      {% empty %}
-        <li>
-          <div class="dd-empty">
-            <i class="ti ti-info-circle"></i>
-            زیر دسته‌ای وجود ندارد
-          </div>
-        </li>
-      {% endfor %}
+        <li><div class="dd-divider"></div></li>
 
-    </ul>
+        {% for sub in category.scategory.all %}
+          <li>
+            <a class="dd-item" href="{{ sub.get_absolute_url }}">
+              <i class="ti ti-chevron-left"></i> {{ sub.name }}
+            </a>
+          </li>
+        {% empty %}
+          <li>
+            <div class="dd-empty">
+              <i class="ti ti-info-circle"></i> زیر دسته‌ای وجود ندارد
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+    </div>
+    {% endfor %}
   </div>
-  {% endfor %}
 </div>
