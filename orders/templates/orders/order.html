@@ -3,70 +3,57 @@
 
 {% block content %}
 
-<div class="container py-5">
+<div class="checkout-page">
+  <div class="checkout-wrap">
+    <div class="checkout-card">
 
-    <div class="row justify-content-center">
+      <div class="checkout-head">
+        <div class="checkout-head-icon">
+          <i class="ti ti-credit-card"></i>
+        </div>
+        <h2>تسویه حساب</h2>
+      </div>
 
-        <div class="col-lg-7">
+      <div class="checkout-body">
 
-            <div class="card shadow-lg border-0 rounded-4">
-
-                <div class="card-body p-5">
-
-                    <h2 class="text-center fw-bold mb-4">
-                        💳 تسویه حساب
-                    </h2>
-
-                    <div class="alert alert-success d-flex justify-content-between align-items-center">
-
-                        <span class="fw-semibold">
-                            مبلغ قابل پرداخت
-                        </span>
-
-                        <span class="fs-4 fw-bold">
-                            {{ order.get_total_price}}
-
-                        </span>
-
-                    </div>
-
-                    <a href="{% url 'orders:order_pay' order.id %}"
-                       class="btn btn-success btn-lg w-100 mb-4">
-
-                        💰 پرداخت سفارش
-
-                    </a>
-
-                    <hr>
-
-                    <h5 class="mb-3">
-                        🎁 کد تخفیف
-                    </h5>
-
-                    <form action="{% url 'orders:apply_coupon' order.id %}" method="post">
-
-                        {% csrf_token %}
-
-                        <div class="input-group">
-
-                            {{ form }}
-
-                            <button class="btn btn-primary">
-                                اعمال
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
-            </div>
-
+        <div class="price-box">
+          <div class="price-box-label">
+            <i class="ti ti-receipt"></i>
+            مبلغ قابل پرداخت
+          </div>
+          <div class="price-box-val">
+            {{ order.get_total_price }} <span>تومان</span>
+          </div>
         </div>
 
-    </div>
+        <a href="{% url 'orders:order_pay' order.id %}" class="btn-pay">
+          <i class="ti ti-lock"></i>
+          پرداخت امن سفارش
+        </a>
 
+        <div class="checkout-divider"><span>کد تخفیف دارید؟</span></div>
+
+        <form action="{% url 'orders:apply_coupon' order.id %}" method="post">
+          {% csrf_token %}
+          <div class="coupon-label">
+            <i class="ti ti-gift"></i>
+            کد تخفیف
+          </div>
+          <div class="coupon-row">
+            {{ form }}
+            <button type="submit" class="btn-coupon">اعمال</button>
+          </div>
+        </form>
+
+        <div class="checkout-security">
+          <div class="sec-item"><i class="ti ti-shield-check"></i> پرداخت امن</div>
+          <div class="sec-item"><i class="ti ti-lock"></i> SSL رمزنگاری</div>
+          <div class="sec-item"><i class="ti ti-refresh"></i> ۷ روز ضمانت</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 </div>
 
 {% endblock %}

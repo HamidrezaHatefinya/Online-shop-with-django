@@ -3,60 +3,60 @@
 
 {% block content %}
 
-<div class="container py-5">
+<div class="pd-wrap">
 
-    <div class="row align-items-center g-5">
+  <div class="pd-img-box">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+  </div>
 
-        <!-- تصویر محصول -->
-        <div class="col-lg-5 text-center">
+  <div class="pd-info">
 
-            <div class="product-image shadow">
-
-                <img src="{{ product.image.url }}"
-                     class="img-fluid"
-                     alt="{{ product.name }}">
-
-            </div>
-
-        </div>
-
-        <!-- اطلاعات محصول -->
-        <div class="col-lg-7">
-
-            <h1 class="fw-bold mb-3">
-                {{ product.name }}
-            </h1>
-
-            <p class="text-muted">
-                🕒 {{ product.created|timesince_fa }}
-            </p>
-
-            <h3 class="text-success fw-bold my-4">
-                {{ product.price|divide_thousand }} هزار تومان
-            </h3>
-
-            <div class="product-description mb-4">
-                {{ product.description|safe }}
-            </div>
-
-            <form action="{% url 'orders:cart_add' product.id %}" method="post">
-
-                {% csrf_token %}
-
-                <div class="mb-3">
-                    {{ form }}
-                </div>
-
-                <button class="btn btn-lg btn-primary px-5">
-                    🛒 افزودن به سبد خرید
-                </button>
-
-            </form>
-
-        </div>
-
+    <div class="pd-meta">
+      <i class="ti ti-clock"></i>
+      {{ product.created|timesince_fa }}
+      <span class="pd-meta-dot"></span>
+      <i class="ti ti-tag"></i>
+      {{ product.category }}
     </div>
 
+    <h1 class="pd-name">{{ product.name }}</h1>
+
+    <div class="pd-price-box">
+      <div class="pd-price-icon"><i class="ti ti-coin"></i></div>
+      <div>
+        <div class="pd-price-label">قیمت</div>
+        <div class="pd-price-val">
+          {{ product.price|divide_thousand }} <span>هزار تومان</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-desc">
+      {{ product.description|safe }}
+    </div>
+
+    <form action="{% url 'orders:cart_add' product.id %}" method="post">
+      {% csrf_token %}
+      <div class="pd-form">
+        <div class="pd-qty-label">تعداد</div>
+        <div class="pd-qty-row">
+          {{ form }}
+          <button type="submit" class="btn-add">
+            <i class="ti ti-shopping-cart-plus"></i>
+            افزودن به سبد خرید
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="pd-badges">
+      <span class="pd-badge"><i class="ti ti-shield-check"></i> ضمانت اصالت</span>
+      <span class="pd-badge"><i class="ti ti-truck-delivery"></i> ارسال سریع</span>
+      <span class="pd-badge"><i class="ti ti-refresh"></i> ۷ روز مرجوعی</span>
+      <span class="pd-badge"><i class="ti ti-headset"></i> پشتیبانی ۲۴/۷</span>
+    </div>
+
+  </div>
 </div>
 
 {% endblock %}

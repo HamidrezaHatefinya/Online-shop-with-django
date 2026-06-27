@@ -3,146 +3,80 @@
 
 {% block content %}
 
-<div class="container py-5">
+<div class="cart-wrap">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">🛒 سبد خرید</h2>
+  <div class="cart-header">
+    <h2><i class="ti ti-shopping-cart"></i> سبد خرید</h2>
+    <a href="{% url 'home:all_products' %}" class="btn-continue">
+      <i class="ti ti-arrow-right"></i>
+      ادامه خرید
+    </a>
+  </div>
 
-        <a href="{% url 'home:home' %}" class="btn btn-outline-primary">
-            ادامه خرید
-        </a>
-    </div>
-
-    <div class="card shadow border-0 rounded-4">
-
-        <div class="card-body">
-
-            {% if cart %}
-
-            <div class="table-responsive">
-
-                <table class="table align-middle text-center">
-
-                    <thead class="table-dark">
-
-                        <tr>
-                            <th>#</th>
-                            <th>محصول</th>
-                            <th>تعداد</th>
-                            <th>قیمت واحد</th>
-                            <th>جمع</th>
-                            <th>عملیات</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {% for item in cart %}
-
-                        <tr>
-
-                            <td>{{ forloop.counter }}</td>
-
-                            <td class="fw-semibold">
-                                {{ item.product }}
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-primary fs-6">
-                                    {{ item.quantity }}
-                                </span>
-
-                            </td>
-
-                            <td>
-                                {{ item.price }}
-                            </td>
-
-                            <td class="text-success fw-bold">
-                                {{ item.total_price }}
-                            </td>
-
-                            <td>
-
-                                <a href="{% url 'orders:cart_remove' item.product.id %}"
-                                   class="btn btn-sm btn-outline-danger">
-
-                                    🗑 حذف
-
-                                </a>
-
-                            </td>
-
-                        </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                    <tfoot>
-
-                        <tr>
-
-                            <th colspan="4" class="text-end">
-                                مبلغ کل
-                            </th>
-
-                            <th class="text-success fs-5">
-                                {{ cart.get_total_price }}
-
-                            </th>
-
-                            <th></th>
-
-                        </tr>
-
-                    </tfoot>
-
-                </table>
-
-            </div>
-
-            {% else %}
-
-            <div class="text-center py-5">
-
-                <h3>🛒</h3>
-
-                <h5 class="text-muted">
-                    سبد خرید شما خالی است.
-                </h5>
-
-                <a href="{% url 'home:home' %}"
-                   class="btn btn-primary mt-3">
-
-                    مشاهده محصولات
-
-                </a>
-
-            </div>
-
-            {% endif %}
-
-        </div>
-
-    </div>
-
+  <div class="cart-box">
     {% if cart %}
 
-    <div class="text-end mt-4">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th style="text-align:right;">محصول</th>
+          <th>تعداد</th>
+          <th>قیمت واحد</th>
+          <th>جمع</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+        <tr>
+          <td class="td-num">{{ forloop.counter }}</td>
+          <td class="td-name">{{ item.product }}</td>
+          <td><span class="qty-badge">{{ item.quantity }}</span></td>
+          <td class="td-price">{{ item.price }} <small>تومان</small></td>
+          <td class="td-total">{{ item.total_price }} <small>تومان</small></td>
+          <td>
+            <a href="{% url 'orders:cart_remove' item.product.id %}" class="btn-remove">
+              <i class="ti ti-trash"></i> حذف
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" class="tfoot-label">مبلغ کل سفارش</td>
+          <td class="tfoot-total">{{ cart.get_total_price }} <span>تومان</span></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
 
-        <a href="{% url 'orders:order_create' %}"
-           class="btn btn-success btn-lg px-5">
+    {% else %}
 
-            💳 ثبت سفارش
-
-        </a>
-
+    <div class="cart-empty">
+      <div class="cart-empty-icon">
+        <i class="ti ti-shopping-cart-off"></i>
+      </div>
+      <h4>سبد خرید شما خالی است</h4>
+      <p>محصولات مورد نظر خود را به سبد اضافه کنید</p>
+      <a href="{% url 'home:all_products' %}" class="btn-shop">
+        <i class="ti ti-shopping-bag"></i>
+        مشاهده محصولات
+      </a>
     </div>
 
     {% endif %}
+  </div>
+
+  {% if cart %}
+  <div class="cart-actions">
+    <a href="{% url 'orders:order_create' %}" class="btn-order">
+      <i class="ti ti-credit-card"></i>
+      ثبت سفارش
+    </a>
+  </div>
+  {% endif %}
 
 </div>
 

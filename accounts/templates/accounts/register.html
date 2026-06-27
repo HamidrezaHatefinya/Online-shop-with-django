@@ -1,59 +1,49 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<div class="container py-5">
+<div class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-card">
 
-    <div class="row justify-content-center">
-
-        <div class="col-lg-5 col-md-7">
-
-            <div class="card register-card shadow-lg border-0">
-
-                <div class="card-body p-5">
-
-                    <h2 class="text-center fw-bold mb-4">
-                        📝 ثبت نام
-                    </h2>
-
-                    <form method="post" novalidate>
-
-                        {% csrf_token %}
-
-                        {% for field in form %}
-
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    {{ field.label }}
-                                </label>
-
-                                {{ field }}
-
-                                {% if field.errors %}
-                                    <div class="text-danger small mt-1">
-                                        {{ field.errors }}
-                                    </div>
-                                {% endif %}
-
-                            </div>
-
-                        {% endfor %}
-
-                        <button class="btn btn-primary w-100 py-2 mt-3">
-                            ثبت نام
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
+      <div class="auth-logo">
+        <div class="auth-logo-icon">
+          <i class="ti ti-user-plus"></i>
         </div>
+        <div class="auth-title">ایجاد حساب کاربری</div>
+        <div class="auth-sub">اطلاعات خود را وارد کنید</div>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="auth-field">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+          <div class="field-error">
+            <i class="ti ti-alert-circle"></i>
+            {{ field.errors.as_text }}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-submit">
+          <i class="ti ti-user-check"></i>
+          ثبت‌نام
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>یا</span></div>
+
+      <div class="auth-footer">
+        قبلاً ثبت‌نام کرده‌اید؟
+        <a href="{% url 'accounts:user_login' %}">وارد شوید</a>
+      </div>
 
     </div>
-
+  </div>
 </div>
 
 {% endblock %}

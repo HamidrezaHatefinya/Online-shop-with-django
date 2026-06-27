@@ -1,54 +1,43 @@
-<div class="container my-4">
+<div class="cat-bar">
+  {% for category in categories %}
+  <div class="dropdown">
 
-    <div class="d-flex flex-wrap gap-3 justify-content-center">
+    <button class="btn-cat dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+      <i class="ti ti-tag"></i>
+      {{ category.name }}
+    </button>
 
-        {% for category in categories %}
+    <ul class="dd-menu dropdown-menu">
 
-        <div class="dropdown">
+      <li>
+        <a class="dd-all" href="{{ category.get_absolute_url }}">
+          <i class="ti ti-layout-grid"></i>
+          همه {{ category.name }}
+        </a>
+      </li>
 
-            <button class="btn btn-category dropdown-toggle"
-                    type="button"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false">
+      <li><div class="dd-divider"></div></li>
 
-                {{ category.name }}
+      {% for sub in category.scategory.all %}
+        <li>
+          <a class="dd-item" href="{{ sub.get_absolute_url }}">
+            <i class="ti ti-chevron-left"></i>
+            {{ sub.name }}
+          </a>
+        </li>
+      {% empty %}
+        <li>
+          <div class="dd-empty">
+            <i class="ti ti-info-circle"></i>
+            زیر دسته‌ای وجود ندارد
+          </div>
+        </li>
+      {% endfor %}
 
-            </button>
-
-            <ul class="dropdown-menu shadow border-0 rounded-4">
-
-                <li>
-                    <a class="dropdown-item fw-bold"
-                       href="{{ category.get_absolute_url }}">
-                        همه {{ category.name }}
-                    </a>
-                </li>
-
-                <li><hr class="dropdown-divider"></li>
-
-                {% for sub in category.scategory.all %}
-
-                <li>
-                    <a class="dropdown-item"
-                       href="{{ sub.get_absolute_url }}">
-                        {{ sub.name }}
-                    </a>
-                </li>
-
-                {% empty %}
-
-                <li class="dropdown-item text-muted">
-                    زیر دسته‌ای وجود ندارد
-                </li>
-
-                {% endfor %}
-
-            </ul>
-
-        </div>
-
-        {% endfor %}
-
-    </div>
-
+    </ul>
+  </div>
+  {% endfor %}
 </div>

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load extra_tags %}
+
+{% block content %}
+
+<div class="container py-5">
+
+
+    <div class="products-wrap">
+
+      <div class="section-head">
+
+          <div>
+            {% load_categories categories %}
+          </div>
+
+          <h2><i class="ti ti-trending-up"></i>محصولات</h2>
+
+          <div>
+
+              <a href=" {% url 'home:all_products' %}" class="section-viewall">
+                مشاهده همه <i class="ti ti-arrow-left"></i>
+              </a>
+
+          </div>
+
+      </div>
+
+      <div class="products-grid">
+        {% for product in products %}
+        <div class="pc">
+          <div class="pc-img">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          </div>
+          <div class="pc-body">
+            <div class="pc-name">{{ product.name }}</div>
+            <a href="{{ product.get_absolute_url }}" class="pc-btn">
+              <i class="ti ti-eye"></i> مشاهده محصول
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -10,44 +10,91 @@
 
 
 <section class="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
 
-    <div class="container">
+  <div class="hero-inner">
 
-        <div class="row align-items-center">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <i class="ti ti-bolt"></i>
+        جدیدترین محصولات رسیدن!
+      </div>
 
-            <div class="col-lg-6">
+      <h1 class="hero-title">
+          خرید آسان‌تر<br>
+        قیمت بهتر با<br>
+        <span class="grad">SalivanShop</span>
+      </h1>
 
-                <h1>
+      <p class="hero-sub">
+        هزاران محصول با کیفیت تضمینی، ارسال سریع و
+        پشتیبانی ۲۴ ساعته — تجربه‌ای متفاوت از خرید آنلاین.
+      </p>
 
-                    SalivanShop
+      <div class="hero-actions">
+        <a href="{% url 'home:all_products' %}" class="btn-p">
+          <i class="ti ti-shopping-bag"></i>
+          مشاهده محصولات
+        </a>
+        <a href="#contact" class="btn-g">
+          <i class="ti ti-headset"></i>
+          تماس با ما
+        </a>
+      </div>
 
-                </h1>
-
-                <p>
-
-                    بهترین قیمت و کیفیت تضمینی
-
-                </p>
-
-                <a class="btn btn-light">
-
-                    مشاهده تمام محصولات
-
-                </a>
-
-            </div>
-
-            <div class="col-lg-6 text-center">
-
-                <img src="/static/hero.jpg">
-
-            </div>
-
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">۱۲,۰۰۰<span>+</span></div>
+          <div class="stat-label">مشتری راضی</div>
         </div>
-
+        <div>
+          <div class="stat-num">۵۰۰<span>+</span></div>
+          <div class="stat-label">محصول متنوع</div>
+        </div>
+        <div>
+          <div class="stat-num">۲۴/۷</div>
+          <div class="stat-label">پشتیبانی</div>
+        </div>
+        <div>
+          <div class="stat-num">۷<span> روز</span></div>
+          <div class="stat-label">ضمانت بازگشت</div>
+        </div>
+      </div>
     </div>
 
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <img src=" static/hero1.jpg " alt="SalivanShop">
+        <div class="hero-card-info">
+          <div class="hero-card-tag">
+            <i class="ti ti-shield-check"></i>
+            کیفیت تضمینی
+          </div>
+          <span class="hero-card-badge">✓ اصالت کالا</span>
+        </div>
+      </div>
+
+      <div class="fc fc-1">
+        <div class="fc-icon v"><i class="ti ti-truck-delivery"></i></div>
+        <div>
+          <div class="fc-title">ارسال رایگان</div>
+          <div class="fc-sub">بالای ۵۰۰ هزار تومان</div>
+        </div>
+      </div>
+
+      <div class="fc fc-2">
+        <div class="fc-icon p"><i class="ti ti-tag"></i></div>
+        <div>
+          <div class="fc-title">تخفیف ویژه</div>
+          <div class="fc-sub">تا ۳۰٪ روی محصولات منتخب</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </section>
+
 
 
 
@@ -56,41 +103,42 @@
 
 <div class="container py-5">
 
-    <h2 class="text-center fw-bold mb-5">
-        پر فروش ترین ها
-    </h2>
 
-    <div>
-        {% load_categories categories %}
-    </div>
+    <div class="products-wrap">
 
-    <div class="row g-4">
+      <div class="section-head">
 
+          <div>
+            {% load_categories categories %}
+          </div>
+
+          <h2><i class="ti ti-trending-up"></i>محصولات منتخب</h2>
+
+          <div>
+
+              <a href=" {% url 'home:all_products' %}" class="section-viewall">
+                مشاهده همه محصولات <i class="ti ti-arrow-left"></i>
+              </a>
+
+          </div>
+
+      </div>
+
+      <div class="products-grid">
         {% for product in products %}
-
-        <div class="col-xl-3 col-lg-4 col-md-6">
-
-            <div class="product-card">
-
-                <div class="image-box">
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                </div>
-
-                <div class="p-3">
-
-                    <h5>{{ product.name }}</h5>
-
-                    <a href="{{ product.get_absolute_url }}" class="btn btn-shop">
-                        مشاهده محصول
-                    </a>
-
-                </div>
-
-            </div>
-
+        <div class="pc">
+          <div class="pc-img">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          </div>
+          <div class="pc-body">
+            <div class="pc-name">{{ product.name }}</div>
+            <a href="{{ product.get_absolute_url }}" class="pc-btn">
+              <i class="ti ti-eye"></i> مشاهده محصول
+            </a>
+          </div>
         </div>
-
         {% endfor %}
+      </div>
 
     </div>
 
