@@ -103,4 +103,128 @@
 
 
 
+
+<div class="banner-wrap">
+  <div class="banner">
+    <div class="banner-glow"></div>
+    <div class="banner-glow-2"></div>
+
+    <div class="banner-text">
+      <div class="banner-eyebrow">
+        <i class="ti ti-flame"></i>
+        {% if active_coupon %}فروش ویژه محدود{% else %}به زودی{% endif %}
+      </div>
+      <h2 class="banner-title">
+        {% if active_coupon %}
+          تا <span class="highlight">{{ active_coupon.discount }}٪ تخفیف</span><br>
+          روی محصولات منتخب
+        {% else %}
+          تخفیف‌های <span class="highlight">ویژه</span><br>
+          در راهند!
+        {% endif %}
+      </h2>
+      <p class="banner-sub">
+        {% if active_coupon %}
+            از کد تخفیف استفاده کن و در خریدت صرفه‌جویی کن
+        {% else %}
+          عضو خبرنامه ما شو تا اولین نفری باشی که از تخفیف‌های ویژه باخبر می‌شی.
+        {% endif %}
+      </p>
+      <a href="{% url 'home:all_products' %}" class="banner-btn">
+        <i class="ti ti-shopping-bag"></i>
+        مشاهده محصولات
+      </a>
+    </div>
+
+    {% if active_coupon %}
+    <div class="banner-timer">
+      <div class="timer-label">زمان باقی‌مانده</div>
+      <div class="timer-boxes">
+        <div class="timer-box">
+          <div class="timer-num" id="t-d">۰۰</div>
+          <div class="timer-unit">روز</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-h">۰۰</div>
+          <div class="timer-unit">ساعت</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-m">۰۰</div>
+          <div class="timer-unit">دقیقه</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-s">۰۰</div>
+          <div class="timer-unit">ثانیه</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-coupon">
+      <div class="coupon-card">
+        <div class="coupon-off">{{ active_coupon.discount }}<span>٪</span></div>
+        <div class="coupon-desc">با کد تخفیف</div>
+        <div class="coupon-code-wrap" onclick="copyCode('{{ active_coupon.code }}')">
+          <span class="coupon-code" id="coupon-code">{{ active_coupon.code }}</span>
+          <i class="ti ti-copy coupon-copy" id="copy-icon"></i>
+        </div>
+      </div>
+      <div class="coupon-hint">برای کپی کلیک کنید</div>
+    </div>
+
+    {% else %}
+    <div class="banner-soon">
+      <div class="soon-icon"><i class="ti ti-bell-ringing"></i></div>
+      <div class="soon-text">به زودی تخفیف‌های داغ در راهند</div>
+      <div class="soon-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+
+
+
+<script>
+  {% if active_coupon %}
+const validTo = new Date("{{ active_coupon.valid_to|date:'Y-m-d' }}T23:59:59");
+
+const toFa = n => n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const pad  = n => toFa(String(n).padStart(2, '0'));
+
+function tick() {
+  const diff = validTo - new Date();
+  if (diff <= 0) {
+    ['t-d','t-h','t-m','t-s'].forEach(id => document.getElementById(id).textContent = '۰۰');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('t-d').textContent = pad(d);
+  document.getElementById('t-h').textContent = pad(h);
+  document.getElementById('t-m').textContent = pad(m);
+  document.getElementById('t-s').textContent = pad(s);
+}
+
+tick();
+setInterval(tick, 1000);
+{% endif %}
+
+function copyCode(code) {
+  navigator.clipboard?.writeText(code);
+  const icon = document.getElementById('copy-icon');
+  icon.className = 'ti ti-check coupon-copy';
+  icon.style.color = '#3ecfa0';
+  setTimeout(() => { icon.className = 'ti ti-copy coupon-copy'; icon.style.color = ''; }, 2000);
+}
+</script>
+
 {% endblock %}
