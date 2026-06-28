@@ -5,18 +5,18 @@ from . import tasks
 from django.contrib import messages
 from utils import IsAdminUserMixin
 from orders.forms import CartAddForm
-from django.utils import timezone
+import datetime
 from orders.models import Coupon
 
 
 #changed
 class HomeView(View):
     def get(self, request):
-
+        now = datetime.datetime.now()
         active_coupon = Coupon.objects.filter(
-            active=True,
-
-
+            valid_from__lte=now,
+            valid_to__gte=now,
+            active=True
         ).first()
         return render(request, 'home/index.html', {'active_coupon':active_coupon})
 
