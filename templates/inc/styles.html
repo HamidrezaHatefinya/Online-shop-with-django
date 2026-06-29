@@ -228,6 +228,126 @@ body{
 
 
 
+
+
+
+
+
+
+.search-wrap {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-form { width: 100%; }
+
+.search-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 4px 4px 4px 14px;
+  transition: all 0.15s;
+}
+.search-box:focus-within {
+  border-color: rgba(124,111,247,0.5);
+  background: rgba(124,111,247,0.06);
+  box-shadow: 0 0 0 3px rgba(124,111,247,0.1);
+}
+
+.search-icon {
+  font-size: 17px;
+  color: rgba(200,195,235,0.3);
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  padding: 8px 0;
+}
+.search-input::placeholder { color: rgba(200,195,235,0.25); }
+
+.search-clear {
+  color: rgba(200,195,235,0.3);
+  font-size: 15px;
+  padding: 6px 8px;
+  text-decoration: none;
+  transition: color 0.15s;
+  display: flex; align-items: center;
+}
+.search-clear:hover { color: #f07676; }
+
+.search-btn {
+  background: #7c6ff7;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.search-btn:hover { background: #6a5de8; }
+
+.search-result-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(200,195,235,0.45);
+  font-size: 13px;
+}
+.search-result-info i { color: #7c6ff7; }
+.search-result-info span { color: #a89ff7; font-weight: 600; }
+
+/* حالت نتیجه خالی */
+.search-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 2rem;
+  gap: 12px;
+}
+.search-empty-icon {
+  width: 64px; height: 64px;
+  background: rgba(124,111,247,0.08);
+  border: 1px solid rgba(124,111,247,0.15);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: rgba(124,111,247,0.5);
+}
+.search-empty h4 { color: #fff; font-size: 16px; font-weight: 600; }
+.search-empty p { color: rgba(200,195,235,0.4); font-size: 13px; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .cats-wrap {
   max-width: 1100px;
   margin: 0 auto;

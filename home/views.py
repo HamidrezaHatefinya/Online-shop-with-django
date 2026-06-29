@@ -13,7 +13,7 @@ from orders.models import Coupon
 class HomeView(View):
     def get(self, request):
         now = datetime.datetime.now()
-        popular_products = Product.objects.filter(is_popular=True)
+        popular_products = Product.objects.filter(is_popular=True, available=True)
         active_coupon = Coupon.objects.filter(
             valid_from__lte=now,
             valid_to__gte=now,
@@ -62,9 +62,12 @@ class DownloadBucketObjectView(IsAdminUserMixin ,View):
 
 class AllProductsView(View):
     def get(self, request, category_slug=None):
+        query = request.GET.get('q', '')
         products = Product.objects.filter(available=True)
         categories = Category.objects.filter(is_sub=False)
         if category_slug:
             category = Category.objects.get(slug=category_slug)
             products = products.filter(category=category)
-        return render(request, 'home/all_products.html', {'products': products, 'categories':categories })
+        if query:
+            products = products.filter(name__icontains=query)
+        return render(request, 'home/all_products.html', {'products': products, 'categories':categories, 'query':query })

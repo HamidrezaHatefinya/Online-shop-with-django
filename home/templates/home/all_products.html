@@ -5,36 +5,66 @@
 
 <div class="container py-3">
 
-    <div >
+  <div>{% load_categories categories %}</div>
 
-        {% load_categories categories %}
+<br> <br>
 
-    </div>
-    <div class="products-wrap">
-
-
-
-      <div class="products-grid">
-        {% for product in products %}
-        <div class="pc">
-          <div class="pc-img">
-            <img src="{{ product.image.url }}" alt="{{ product.name }}">
-          </div>
-          <div class="pc-body">
-            <div class="pc-name">{{ product.name }}</div>
-            <div class="pop-price">{{ product.price }} <span>تومان</span></div>
-            <a href="{{ product.get_absolute_url }}" class="pc-btn">
-              <i class="ti ti-eye"></i> مشاهده محصول
-            </a>
-          </div>
-        </div>
-        {% endfor %}
+  <!-- جستجو -->
+  <div class="search-wrap">
+    <form method="get" class="search-form">
+      <div class="search-box">
+        <i class="ti ti-search search-icon"></i>
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="جستجوی محصول..."
+          class="search-input"
+          autocomplete="off">
+        {% if query %}
+          <a href="?" class="search-clear"><i class="ti ti-x"></i></a>
+        {% endif %}
+        <button type="submit" class="search-btn">جستجو</button>
       </div>
+    </form>
 
+    {% if query %}
+    <div class="search-result-info">
+      <i class="ti ti-filter"></i>
+      {{ products|length }} نتیجه برای
+      <span>«{{ query }}»</span>
     </div>
+    {% endif %}
+  </div>
+
+  <div class="products-wrap">
+    <div class="products-grid">
+      {% for product in products %}
+      <div class="pc">
+        <div class="pc-img">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">{{ product.name }}</div>
+          <div class="pop-price">{{ product.price }} <span>تومان</span></div>
+          <a href="{{ product.get_absolute_url }}" class="pc-btn">
+            <i class="ti ti-eye"></i> مشاهده محصول
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="search-empty">
+        <div class="search-empty-icon"><i class="ti ti-search-off"></i></div>
+        <h4>محصولی یافت نشد</h4>
+        <p>«{{ query }}» رو با کلمات دیگه‌ای امتحان کن</p>
+        <a href="?" class="pc-btn" style="width:fit-content;">
+          <i class="ti ti-refresh"></i> نمایش همه محصولات
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 
 </div>
-
-
 
 {% endblock %}
