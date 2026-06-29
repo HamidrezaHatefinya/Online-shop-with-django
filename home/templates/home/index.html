@@ -190,6 +190,58 @@
 
 
 
+
+
+
+
+
+{% if popular_products %}
+<div class="popular-wrap">
+  <div class="section-head">
+    <h2><i class="fa-solid fa-fire"></i> محصولات محبوب</h2>
+    <a href="{% url 'home:all_products' %}" class="section-viewall">
+      مشاهده همه <i class="fa-solid fa-arrow-left"></i>
+    </a>
+  </div>
+
+  <div class="popular-slider-wrap">
+    <button class="pop-nav pop-prev" onclick="slidePopular(-1)">
+      <i > < </i>
+    </button>
+
+    <div class="popular-slider" id="popularSlider">
+      {% for product in popular_products %}
+      <div class="pop-card">
+        <div class="pop-img">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+        <div class="pop-body">
+          <div class="pop-name">{{ product.name }}</div>
+          <div class="pop-price">{{ product.price }} <span>تومان</span></div>
+          <a href="{{ product.get_absolute_url }}" class="pop-btn">
+            <i class="ti ti-eye"></i> مشاهده
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <button class="pop-nav pop-next" onclick="slidePopular(1)">
+      <i> > </i>
+    </button>
+  </div>
+</div>
+{% endif %}
+
+
+
+
+
+
+
+
+
+
 <script>
   {% if active_coupon %}
 const validTo = new Date("{{ active_coupon.valid_to|date:'Y-m-d' }}T23:59:59");
@@ -225,6 +277,48 @@ function copyCode(code) {
   icon.style.color = '#3ecfa0';
   setTimeout(() => { icon.className = 'ti ti-copy coupon-copy'; icon.style.color = ''; }, 2000);
 }
+
+
+
+
+
+
+
+
+
+
+const slider = document.getElementById('popularSlider');
+
+function slidePopular(dir) {
+  if (!slider) return;
+  const card = slider.querySelector('.pop-card');
+  if (!card) return;
+  const cardWidth = card.offsetWidth + 14;
+  const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+  // اگه به انتها رسیدیم برگرد اول
+  if (dir > 0 && slider.scrollLeft >= maxScroll - 1) {
+    slider.scrollLeft = 0;
+  } else if (dir < 0 && slider.scrollLeft <= 1) {
+    slider.scrollLeft = maxScroll;
+  } else {
+    slider.scrollLeft += dir * cardWidth;
+  }
+}
+
+// حرکت خودکار هر ۳ ثانیه
+let autoSlide = setInterval(() => slidePopular(1), 3000);
+
+// موقع hover متوقف بشه
+slider?.addEventListener('mouseenter', () => clearInterval(autoSlide));
+slider?.addEventListener('mouseleave', () => {
+  autoSlide = setInterval(() => slidePopular(1), 3000);
+});
+
 </script>
+
+
+
+
 
 {% endblock %}

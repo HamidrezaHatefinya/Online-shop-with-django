@@ -13,12 +13,13 @@ from orders.models import Coupon
 class HomeView(View):
     def get(self, request):
         now = datetime.datetime.now()
+        popular_products = Product.objects.filter(is_popular=True)
         active_coupon = Coupon.objects.filter(
             valid_from__lte=now,
             valid_to__gte=now,
             active=True
         ).first()
-        return render(request, 'home/index.html', {'active_coupon':active_coupon})
+        return render(request, 'home/index.html', {'active_coupon':active_coupon, 'popular_products': popular_products} )
 
 
 

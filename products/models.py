@@ -42,6 +42,7 @@ class Product(models.Model):
     description = RichTextField()
     price = models.IntegerField()
     available = models.BooleanField(default=True)
+    is_popular = models.BooleanField(default=False, verbose_name='محصول محبوب')
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
