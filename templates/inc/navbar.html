@@ -18,6 +18,18 @@
       </a>
     </li>
 
+    <li>
+      <a class="my-nav-link nav-products" href="{% url 'home:all_products' %}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        محصولات
+      </a>
+    </li>
+
     <li class="my-divider"></li>
 
     {% if request.user.is_authenticated %}
@@ -30,7 +42,17 @@
         </a>
       </li>
     {% else %}
-      <li><a class="my-nav-link" href="{% url 'accounts:user_register' %}">Register</a></li>
+      <li>
+        <a class="my-nav-link nav-register" href="{% url 'accounts:user_register' %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/>
+            <line x1="19" y1="8" x2="19" y2="14"/>
+            <line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          Register
+        </a>
+      </li>
       <li>
         <a class="my-nav-link my-btn-login" href="{% url 'accounts:user_login' %}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
