@@ -7,64 +7,187 @@
 
   <div>{% load_categories categories %}</div>
 
-<br> <br>
+  <div class="plp-wrap">
 
-  <!-- جستجو -->
-  <div class="search-wrap">
-    <form method="get" class="search-form">
-      <div class="search-box">
-        <i class="ti ti-search search-icon"></i>
-        <input
-          type="text"
-          name="q"
-          value="{{ query }}"
-          placeholder="جستجوی محصول..."
-          class="search-input"
-          autocomplete="off">
-        {% if query %}
-          <a href="?" class="search-clear"><i class="ti ti-x"></i></a>
-        {% endif %}
-        <button type="submit" class="search-btn">جستجو</button>
+    <div class="plp-head">
+      <h1>
+        <i class="ti ti-shopping-bag"></i>
+        {% if query %}نتایج جستجو{% elif category %}{{ category.name }}{% else %}همه محصولات{% endif %}
+      </h1>
+      <div class="plp-count">
+        نمایش <span>{{ products|length }}</span> از <span>{{ total_count }}</span> محصول
       </div>
+    </div>
+
+    <!-- جستجو -->
+    <div class="search-wrap">
+      <form method="get" class="search-form" action="{{ base_url }}">
+        {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+        <div class="search-box">
+          <i class="ti ti-search search-icon"></i>
+          <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="جستجوی محصول..."
+            class="search-input"
+            autocomplete="off">
+          {% if query %}
+            <a href="{{ base_url }}" class="search-clear"><i class="ti ti-x"></i></a>
+          {% endif %}
+          <button type="submit" class="search-btn">جستجو</button>
+        </div>
+      </form>
+
+      {% if query %}
+      <div class="search-result-info">
+        <i class="ti ti-filter"></i>
+        {{ products|length }} نتیجه برای
+        <span>«{{ query }}»</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- نوار ابزار -->
+    <div class="plp-toolbar">
+      <div class="plp-cats">
+        <a href="{% url 'home:all_products' %}?{% if query %}q={{ query }}&{% endif %}{% if sort %}sort={{ sort }}{% endif %}"
+           class="cat-chip {% if not category_slug %}active{% endif %}">همه</a>
+        {% for cat in categories %}
+          <a href="{% url 'home:category_filter' category_slug=cat.slug %}?{% if query %}q={{ query }}&{% endif %}{% if sort %}sort={{ sort }}{% endif %}"
+             class="cat-chip {% if category_slug == cat.slug %}active{% endif %}">
+            {{ cat.name }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="plp-controls">
+        <button type="button" class="filter-btn" onclick="togglePricePanel()">
+          <i class="ti ti-adjustments-horizontal"></i>
+          فیلتر قیمت
+          {% if min_price or max_price %}<span class="filter-badge">۱</span>{% endif %}
+        </button>
+
+        <div class="sort-dd">
+          <button type="button" class="sort-btn" onclick="toggleSort(this)">
+            <i class="ti ti-arrows-sort"></i>
+            <span id="sortLabel">
+              {% if sort == 'cheap' %}ارزان‌ترین
+              {% elif sort == 'expensive' %}گران‌ترین
+              {% elif sort == 'popular' %}محبوب‌ترین
+              {% else %}جدیدترین{% endif %}
+            </span>
+            <i class="ti ti-chevron-down chev"></i>
+          </button>
+          <div class="sort-menu">
+            <a href="{{ base_url }}?sort=newest{% if query %}&q={{ query }}{% endif %}"
+               class="sort-item {% if sort == 'newest' or not sort %}active{% endif %}">
+              <i class="ti ti-clock"></i> جدیدترین
+            </a>
+            <a href="{{ base_url }}?sort=cheap{% if query %}&q={{ query }}{% endif %}"
+               class="sort-item {% if sort == 'cheap' %}active{% endif %}">
+              <i class="ti ti-sort-ascending"></i> ارزان‌ترین
+            </a>
+            <a href="{{ base_url }}?sort=expensive{% if query %}&q={{ query }}{% endif %}"
+               class="sort-item {% if sort == 'expensive' %}active{% endif %}">
+              <i class="ti ti-sort-descending"></i> گران‌ترین
+            </a>
+            <a href="{{ base_url }}?sort=popular{% if query %}&q={{ query }}{% endif %}"
+               class="sort-item {% if sort == 'popular' %}active{% endif %}">
+              <i class="ti ti-flame"></i> محبوب‌ترین
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- فیلتر قیمت -->
+    <form method="get" class="price-panel {% if min_price or max_price %}show{% endif %}" id="pricePanel" action="{{ base_url }}">
+      {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      <div>
+        <label>از قیمت</label><br>
+        <input type="number" name="min_price" value="{{ min_price }}" placeholder="۰">
+      </div>
+      <div>
+        <label>تا قیمت</label><br>
+        <input type="number" name="max_price" value="{{ max_price }}" placeholder="۵۰,۰۰۰,۰۰۰">
+      </div>
+      <button type="submit" class="price-apply">اعمال فیلتر</button>
     </form>
 
-    {% if query %}
-    <div class="search-result-info">
-      <i class="ti ti-filter"></i>
-      {{ products|length }} نتیجه برای
-      <span>«{{ query }}»</span>
-    </div>
-    {% endif %}
-  </div>
-
-  <div class="products-wrap">
-    <div class="products-grid">
-      {% for product in products %}
-      <div class="pc">
-        <div class="pc-img">
-          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    <div class="products-wrap">
+      <div class="products-grid">
+        {% for product in products %}
+        <div class="pc">
+          <div class="pc-img">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          </div>
+          <div class="pc-body">
+            <div class="pc-name">{{ product.name }}</div>
+            <div class="pc-price">{{ product.price }} <span>تومان</span></div>
+            <a href="{{ product.get_absolute_url }}" class="pc-btn">
+              <i class="ti ti-eye"></i> مشاهده محصول
+            </a>
+          </div>
         </div>
-        <div class="pc-body">
-          <div class="pc-name">{{ product.name }}</div>
-          <div class="pop-price">{{ product.price }} <span>تومان</span></div>
-          <a href="{{ product.get_absolute_url }}" class="pc-btn">
-            <i class="ti ti-eye"></i> مشاهده محصول
+        {% empty %}
+        <div class="search-empty">
+          <div class="search-empty-icon"><i class="ti ti-search-off"></i></div>
+          <h4>محصولی یافت نشد</h4>
+          <p>{% if query %}«{{ query }}» رو با کلمات دیگه‌ای امتحان کن{% else %}فیلترها رو تغییر بده و دوباره امتحان کن{% endif %}</p>
+          <a href="{% url 'home:all_products' %}" class="pc-btn" style="width:fit-content;">
+            <i class="ti ti-refresh"></i> نمایش همه محصولات
           </a>
         </div>
+        {% endfor %}
       </div>
-      {% empty %}
-      <div class="search-empty">
-        <div class="search-empty-icon"><i class="ti ti-search-off"></i></div>
-        <h4>محصولی یافت نشد</h4>
-        <p>«{{ query }}» رو با کلمات دیگه‌ای امتحان کن</p>
-        <a href="?" class="pc-btn" style="width:fit-content;">
-          <i class="ti ti-refresh"></i> نمایش همه محصولات
-        </a>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
 
+      {% if products.has_other_pages %}
+      <div class="plp-pagination">
+        {% if products.has_previous %}
+          <a href="{{ base_url }}?page={{ products.previous_page_number }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&q={{ query }}{% endif %}" class="page-link">
+            <i class="ti ti-chevron-right"></i>
+          </a>
+        {% else %}
+          <span class="page-link disabled"><i class="ti ti-chevron-right"></i></span>
+        {% endif %}
+
+        {% for num in products.paginator.page_range %}
+          <a href="{{ base_url }}?page={{ num }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+             class="page-link {% if products.number == num %}active{% endif %}">
+            {{ num }}
+          </a>
+        {% endfor %}
+
+        {% if products.has_next %}
+          <a href="{{ base_url }}?page={{ products.next_page_number }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&q={{ query }}{% endif %}" class="page-link">
+            <i class="ti ti-chevron-left"></i>
+          </a>
+        {% else %}
+          <span class="page-link disabled"><i class="ti ti-chevron-left"></i></span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
 </div>
+
+<script>
+function togglePricePanel() {
+  document.getElementById('pricePanel').classList.toggle('show');
+}
+function toggleSort(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('show');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.sort-dd')) {
+    document.querySelector('.sort-btn')?.classList.remove('open');
+    document.querySelector('.sort-menu')?.classList.remove('show');
+  }
+});
+</script>
 
 {% endblock %}
