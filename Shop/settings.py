@@ -1,4 +1,7 @@
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 
 SITE_ID = 1
@@ -7,17 +10,26 @@ SITE_ID = 1
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from the project-root .env file (if present).
+load_dotenv(BASE_DIR / '.env')
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-75&i6_)_$xp!zk+rpz)m)7o3&x8xzjcd(8w%!ek@5lioi295lo'
+# Secrets and environment-specific settings
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ValueError('DJANGO_SECRET_KEY is not set. Add it to your .env file.')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Never enable DEBUG in production.
+DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -145,11 +157,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ARVAN CLOUD OBJECT STORAGES
 
 AWS_SERVICE_NAME = 's3'
-AWS_ACCESS_KEY_ID = '6235f5dd-9d36-47d1-bf3e-5a45a1b0db74'
-AWS_SECRET_ACCESS_KEY = '50a5ad9944d861dd6021a789e1687fdaf9abf35517fc12ecafc2baead25a17d6'
-AWS_S3_ENDPOINT_URL = 'https://s3.ir-tbz-sh1.arvanstorage.ir'
-AWS_BUCKET_NAME = 'salivan-test-shop'
-AWS_LOCAL_STORAGE = f'{BASE_DIR}/aws/'
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID', '')
+AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY', '')
+AWS_S3_ENDPOINT_URL = os.getenv(
+    'AWS_S3_ENDPOINT_URL',
+    'https://s3.ir-tbz-sh1.arvanstorage.ir',
+)
+AWS_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME', 'salivan-test-shop')
+AWS_LOCAL_STORAGE = os.getenv('AWS_LOCAL_STORAGE', str(BASE_DIR / 'aws'))
 
 
 
@@ -177,7 +192,11 @@ STORAGES = {
 #ZARRINPALL
 ZP_API_REQUEST = 'https://payment.zarinpal.com/pg/v4/payment/request.json'
 ZP_API_VERIFY = 'https://payment.zarinpal.com/pg/v4/payment/verify.json'
-ZP_MERCHANT_ID = ''
+ZP_MERCHANT_ID = os.getenv('ZP_MERCHANT_ID', '')
+ZP_CALLBACK_URL = os.getenv(
+    'ZP_CALLBACK_URL',
+    'http://localhost:8000/orders/verify/'
+)
 
 
 
@@ -188,4 +207,3 @@ CKEDITOR_CONFIGS = {
         'toolbar': 'full',
     }
 }
-

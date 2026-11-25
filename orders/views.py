@@ -65,7 +65,7 @@ class OrderPayView(LoginRequiredMixin, View):
             "amount": order.get_total_price(),
             "description": f"{order.user} - {order.updated}",
             "metadata":{"mobile": f"{request.user.phone}", "email": f"{request.user.email}"},
-            "callback_url": "https://shopname.ir/orders/verify/" #shop name must change
+            "callback_url": settings.ZP_CALLBACK_URL
         }
         zp_req = requests.post(settings.ZP_API_REQUEST, data=json.dumps(zp_req_data), headers=zp_req_headers)
 

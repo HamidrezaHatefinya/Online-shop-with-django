@@ -1,26 +1,36 @@
-#کاوه نگار
-#   در حالت واقعی receptor  به  phone تغییر میابد
+
+import os
+
 from kavenegar import KavenegarAPI
 from django.contrib.auth.mixins import UserPassesTestMixin
 
 
+def send_otp_code(phone, code):
+    api_key = os.getenv("KAVENEGAR_API_KEY")
 
-
-
-
-def send_otp_code(phone,code):
-
+    if not api_key:
+        raise ValueError("KAVENEGAR_API_KEY is not configured")
 
     try:
-        api = KavenegarAPI('7836736935316B304A30506769795A5A337A423870324D41653273495A7A382B50637379384D2F544862773D')
-        params = {'sender': '2000660110', 'receptor': '09146230964', 'message': f'verify code{code} : ' }
-        response = api.sms_send(params)
-        print(response)
-    except Exception as e:
-        print(e)
+        api = KavenegarAPI(api_key)
 
+        params = {
+            "sender": os.getenv("KAVENEGAR_SENDER"),
+            "receptor": phone,
+            "message": f"کد تأیید شما: {code}",
+        }
+
+        response = api.sms_send(params)
+        return response
+
+    except Exception:
+        # خطا را در لایه بالاتر مدیریت یا با logging ثبت کنید.
+        raise
 
 
 class IsAdminUserMixin(UserPassesTestMixin):
     def test_func(self):
-        return self.request.user.is_authenticated and self.request.user.is_staff
+        return (
+            self.request.user.is_authenticated
+            and self.request.user.is_staff
+        )
