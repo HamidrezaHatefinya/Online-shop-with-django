@@ -96,7 +96,7 @@ class AllProductsView(View):
 
         total_count = products.count()
 
-        paginator = Paginator(products, 24)
+        paginator = Paginator(products, 4)
         page_number = request.GET.get('page', 1)
         page_obj = paginator.get_page(page_number)
 
